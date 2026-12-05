@@ -3,6 +3,7 @@
   "use strict";
 
   var KRW_PER_USD = 1400; /* planning rate; the page states this explicitly */
+  var CUT_FEE = 45000;    /* women's layered cut, the line this salon adds when a cut is separate */
 
   function won(n) { return "\u20A9" + n.toLocaleString("en-US"); }
   function usd(n) { return "$" + Math.round(n / KRW_PER_USD).toLocaleString("en-US"); }
@@ -48,37 +49,37 @@
       body: "This lifts only the root section, wound in a zigzag pattern so the volume stays where the hair grows instead of falling flat by lunchtime. The rest of your hair is left alone, which is why it is the lowest-maintenance answer to a pressed-down crown.",
       time: "1.5 hours",
       lasts: "3\u20135 months",
-      price: "\u20A9110,000 (Mapo salon menu)",
+      price: "\u20A9110,000 (salon menu)",
       tip: "Keep the root area dry and unbrushed for 48 hours. After that, lift it with your fingers rather than a comb."
     },
     {
       when: function (a) { return a.concern === "frizz"; },
       tag: "Best match",
       title: "Magic setting (\uB9E4\uC9C1\uC14B\uD305, C or S curl)",
-      body: "This straightens the frizz through the lengths and puts a controlled C or S curl at the ends. It is the usual answer for puffy, curly hair that wants smoothness with some movement rather than a dead-straight finish.",
-      time: "2\u20132.5 hours",
+      body: "This straightens the frizz through the lengths and puts a controlled C or S curl at the ends. It is the usual answer for puffy, curly hair that wants smoothness with some movement rather than a dead-straight finish. The design cut is inside the price.",
+      time: "2 hours",
       lasts: "3\u20136 months",
-      price: "\u20A9260,000 (Mapo salon menu)",
+      price: "\u20A9260,000, or \u20A9240,000 with Naver Pay or a review",
       tip: "Choose a C curl for a neat, inward end; an S curl for a softer, more romantic shape."
     },
     {
       when: function (a) { return a.concern === "overall" && a.thickness === "fine"; },
       tag: "Best match",
-      title: "Volume magic (\uBCFC\uB968\uB9E4\uC9C1) \u2014 soft setting",
+      title: "Volume magic (\uBCFC\uB968\uB9E4\uC9C1)",
       body: "Fine, straight hair that collapses needs volume at the root without heavy waves. Volume magic straightens the mid-lengths and lifts the root, so the shape stays airy instead of hanging.",
-      time: "2\u20132.5 hours",
+      time: "1.5 hours",
       lasts: "3\u20135 months",
-      price: "\u20A9150,000\u2013250,000 (salon dependent)",
+      price: "\u20A9200,000, or \u20A9180,000 with Naver Pay or a review",
       tip: "Ask for a soft setting, not a strong one. Fine hair loses volume when the solution is too strong."
     },
     {
       when: function (a) { return a.concern === "overall" && a.thickness === "thick"; },
       tag: "Best match",
       title: "Digital / setting perm",
-      body: "Thick, heavy hair can carry a real wave. A digital or setting perm gives it movement and takes weight off the sides, so it stops looking like a helmet by day three.",
-      time: "2\u20133 hours",
+      body: "Thick, heavy hair can carry a real wave. A digital or setting perm gives it movement and takes weight off the sides, so it stops looking like a helmet by day three. The design cut is inside the price.",
+      time: "1.5 hours",
       lasts: "4\u20136 months",
-      price: "\u20A9200,000 (Mapo salon menu)",
+      price: "\u20A9200,000, or \u20A9180,000 with Naver Pay or a review",
       tip: "Ask for larger rods if you want a loose wave rather than tight curls."
     },
     {
@@ -86,9 +87,9 @@
       tag: "Best match",
       title: "Volume magic or a setting perm",
       body: "For medium hair that lies flat, either volume magic (a straighter finish) or a setting perm (more wave) works. The choice is really about whether you want smooth volume or visible curl.",
-      time: "2\u20132.5 hours",
+      time: "1.5\u20132 hours",
       lasts: "3\u20135 months",
-      price: "\u20A9150,000\u2013250,000 (salon dependent)",
+      price: "\u20A9200,000, or \u20A9180,000 with Naver Pay or a review",
       tip: "Bring two photos: one smooth-volume look and one wavy look. Your stylist can tell you which your hair will actually hold."
     },
     {
@@ -98,7 +99,7 @@
       body: "For a localised root problem with low maintenance, a root volume perm is the most efficient choice. It lifts the crown without committing the rest of your hair to a curl.",
       time: "1.5 hours",
       lasts: "3\u20135 months",
-      price: "\u20A9110,000 (Mapo salon menu)",
+      price: "\u20A9110,000 (salon menu)",
       tip: "Keep the root area dry for the first 48 hours."
     }
   ];
@@ -142,56 +143,122 @@
 
   /* ------------------------------------------------------------------ *
    * Seoul Salon Price Estimator
-   * Anchors below are from a real Mapo-gu salon menu (checked Dec 2026).
+   * Anchors: the 36-item booking menu of a Gongdeok, Mapo-gu salon
+   * (checked 6 Dec 2026). list = price list; book = Naver Pay / review price.
+   * len = fixed won steps by length (short, collarbone, below chest), or null.
    * ------------------------------------------------------------------ */
 
-  var SERVICES = {
-    root:   { label: "Root volume perm",              base: 110000, low: 90000,  high: 150000 },
-    volume: { label: "Volume magic",                  base: 200000, low: 150000, high: 250000 },
-    set:    { label: "Digital / setting perm",        base: 200000, low: 160000, high: 280000 },
-    magic:  { label: "Magic setting (C / S curl)",    base: 260000, low: 220000, high: 350000 },
-    mens:   { label: "Men's cut + down perm",         base: 70000,  low: 60000,  high: 80000  },
-    iron:   { label: "Men's iron wave perm",          base: 160000, low: 140000, high: 200000 },
-    cut:    { label: "Cut only",                      base: 35000,  low: 30000,  high: 50000  }
-  };
+  var PERM_LEN = [0, 22000, 44000];
+  var SIG_LEN  = [0, 22000, 66000];
 
-  var LENGTH_MULT = { short: 1.0, medium: 1.1, long: 1.25 };
-  var CHAIR_TIME = {
-    root: "1.5 hours", volume: "2\u20132.5 hours", set: "2\u20133 hours",
-    magic: "2\u20132.5 hours", mens: "40\u201360 min", iron: "1.5 hours", cut: "30\u201360 min"
+  var SERVICES = {
+    /* women's perms */
+    rootvol:      { label: "Root volume perm",              ko: "\uBFCC\uB9AC\uBCFC\uB968\uD38C",       list: 110000, book: null,   time: "1.5 hours",   len: null,     cut: false },
+    rootperm:     { label: "Root perm, syringe",            ko: "\uBFCC\uB9AC\uD38C (\uB9C1\uAC70\uD38C)", list: 99000,  book: 88000,  time: "30 min",      len: null,     cut: false },
+    volmagic:     { label: "Women's volume magic",          ko: "\uC5EC\uC790 \uBCFC\uB968\uB9E4\uC9C1",  list: 200000, book: 180000, time: "1.5 hours",   len: PERM_LEN, cut: false },
+    digital:      { label: "Digital / setting perm",        ko: "\uB514\uC9C0\uD138\u00B7\uC14B\uD305\uD38C", list: 200000, book: 180000, time: "1.5 hours", len: PERM_LEN, cut: true },
+    magicset:     { label: "Magic setting (C / S curl)",    ko: "\uB9E4\uC9C1 \uC14B\uD305",             list: 260000, book: 240000, time: "2 hours",     len: PERM_LEN, cut: true },
+    hippie:       { label: "Hippie perm",                   ko: "\uD790\uAE00\uD790\uAE00\uD788\uD53C\uD38C", list: 260000, book: 240000, time: "3.5 hours", len: PERM_LEN, cut: true },
+    rootmagic:    { label: "Women's root magic",            ko: "\uC5EC\uC790 \uBFCC\uB9AC\uB9E4\uC9C1",  list: 170000, book: 150000, time: "1.5 hours",   len: null,     cut: false },
+    shortperm:    { label: "Women's short-cut perm",        ko: "\uC5EC\uC790 \uC20F\uCEE4\uC77C\uBC18\uD38C", list: 160000, book: 140000, time: "1 hour",  len: null,     cut: true },
+    sigmagicset:  { label: "Signature magic setting",       ko: "\uC218\uC18C\uCF00\uC5B4\uB9E4\uC9C1\uC14B\uD305", list: 400000, book: 350000, time: "4 hours", len: SIG_LEN, cut: false },
+    sigperm:      { label: "Signature magic",               ko: "\uC218\uC18C\uCF00\uC5B4\uB9E4\uC9C1",  list: 350000, book: 300000, time: "3.5 hours",   len: SIG_LEN,  cut: false },
+
+    /* men's perms — cut, down perm and clinic inside the price */
+    ironwave:     { label: "Men's iron wave perm",          ko: "\uB0A8\uC790 \uC544\uC774\uB871\uC6E8\uC774\uBE0C\uD38C", list: 180000, book: 160000, time: "1.5 hours", len: null, cut: true },
+    seethrough:   { label: "Men's see-through perm",        ko: "\uB0A8\uC790 \uC2DC\uC2A4\uB8E8\uD38C",  list: 180000, book: 160000, time: "1.5 hours",   len: null,     cut: true },
+    loosehippie:  { label: "Loose hippie / shadow perm",    ko: "\uB8E8\uC988\uD788\uD53C\u00B7\uC270\uB3C4\uC6B0\uD38C", list: 160000, book: 140000, time: "1 hour", len: null, cut: true },
+    garma:        { label: "Parting / baby perm + side down", ko: "\uAC00\uB974\uB9C8\u00B7\uBCA0\uC774\uBE44\uD38C", list: 130000, book: 110000, time: "1 hour", len: null, cut: true },
+
+    /* colour — the line is already the length */
+    colorjaw:     { label: "Colour, jaw-length bob",        ko: "\uB2E8\uBC1C \uC5FC\uC0C9",             list: 130000, book: null,   time: "1 hour",      len: null,     cut: false },
+    colorshoulder:{ label: "Colour, shoulder",              ko: "\uC5B4\uAE68 \uC5FC\uC0C9",             list: 150000, book: null,   time: "1 hour",      len: null,     cut: false },
+    colorchest:   { label: "Colour, chest",                 ko: "\uAC00\uC2B4 \uC5FC\uC0C9",             list: 170000, book: null,   time: "1 hour",      len: null,     cut: false },
+    rootcolor:    { label: "Low-irritation root colour",    ko: "\uC800\uC790\uADF9 \uBFCC\uB9AC\uC5FC\uC0C9", list: 120000, book: 80000, time: "1 hour", len: null,     cut: false },
+
+    /* cuts */
+    cutdesign:    { label: "Design consultation cut",       ko: "\uB098\uB9CC\uC758 \uB514\uC790\uC778 \uCEE4\uD2B8", list: 56000, book: null, time: "1 hour", len: null, cut: true },
+    cutwomen:     { label: "Women's layered cut",           ko: "\uC5EC\uC790 \uB808\uC774\uC5B4\uB4DC \uCEE4\uD2B8", list: 45000, book: null, time: "30 min", len: null, cut: true },
+    cutdandy:     { label: "Men's dandy cut",               ko: "\uB0A8\uC790 \uB304\uB514\uCEE4\uD2B8",  list: 35000, book: null,   time: "30 min",      len: null,     cut: true },
+    cutdown:      { label: "Men's cut + side down perm",    ko: "\uB0A8\uC790\uCEE4\uD2B8 + \uC606\uBA38\uB9AC \uB2E4\uC6B4\uD38C", list: 60000, book: null, time: "1 hour", len: null, cut: true },
+    cutdownback:  { label: "Men's cut + side & back down",   ko: "\uB0A8\uC790\uCEE4\uD2B8 + \uC606\u00B7\uB4B7\uBA38\uB9AC \uB2E4\uC6B4\uD38C", list: 80000, book: null, time: "1 hour", len: null, cut: true }
   };
 
   var priceForm = document.getElementById("price-form");
   var priceResult = document.getElementById("price-result");
+  var serviceEl = document.getElementById("service");
+  var lengthEl = document.getElementById("length");
+  var addcutEl = document.getElementById("addcut");
+  var hintEl = document.getElementById("price-hint");
+
+  function currentService() { return SERVICES[serviceEl.value]; }
+
+  function syncForm() {
+    var s = currentService();
+    var lenApplies = !!s.len;
+
+    lengthEl.disabled = !lenApplies;
+    if (!lenApplies) lengthEl.value = "short";
+
+    addcutEl.disabled = s.cut;
+    if (s.cut) addcutEl.value = "no";
+
+    if (hintEl) {
+      hintEl.textContent = s.cut
+        ? "The cut is inside this price — do not add one."
+        : !lenApplies
+          ? "No length step on this line, and the cut is quoted separately."
+          : "The cut is not included. Add one, or book a design perm that includes it.";
+    }
+  }
 
   if (priceForm && priceResult) {
+    if (serviceEl) {
+      serviceEl.addEventListener("change", syncForm);
+      syncForm();
+    }
+
     priceForm.addEventListener("submit", function (e) {
       e.preventDefault();
-      var key = document.getElementById("service").value;
-      var len = document.getElementById("length").value;
-      var addcut = document.getElementById("addcut").value === "yes";
-      var s = SERVICES[key];
-      var m = LENGTH_MULT[len];
+      var s = currentService();
+      var lenKey = lengthEl.disabled ? "short" : lengthEl.value;
+      var lenIdx = lenKey === "mid" ? 1 : lenKey === "long" ? 2 : 0;
+      var lenStep = s.len ? s.len[lenIdx] : 0;
+      var addCut = !addcutEl.disabled && addcutEl.value === "yes";
+      var cutStep = addCut ? CUT_FEE : 0;
 
-      var low = Math.round((s.low * m) / 10000) * 10000;
-      var high = Math.round((s.high * m) / 10000) * 10000;
-      var withCut = addcut && key !== "cut" && key !== "mens";
+      var isChem = serviceEl.value.indexOf("cut") !== 0; /* perms and colour: clinic can be added */
+      var total = s.list + lenStep + cutStep;
+      var bookTotal = s.book ? s.book + lenStep + cutStep : null;
 
-      if (withCut) { low += 30000; high += 50000; }
+      var parts = [won(s.list)];
+      if (lenStep) parts.push("+ " + won(lenStep) + " length");
+      if (cutStep) parts.push("+ " + won(cutStep) + " cut");
 
       var html =
         '<span class="tag">Estimate</span>' +
-        "<h4>" + s.label + (withCut ? " + cut" : "") + "</h4>" +
-        '<div class="price">' + won(low) + " \u2013 " + won(high) +
-          " <small>\u2248 " + usd(low) + "\u2013" + usd(high) + "</small></div>" +
+        "<h4>" + s.label + "<br><span class=\"ko\" style=\"font-weight:600;color:#7a6f65\">" + s.ko + "</span></h4>" +
+        '<div class="price">' + won(total) +
+          " <small>\u2248 " + usd(total) + "</small></div>" +
+        '<p class="note" style="margin:0 0 10px">' + parts.join(" ") + "</p>" +
+        (bookTotal
+          ? '<div class="fact"><b>With Naver Pay or a review</b><span>' + won(bookTotal) + " <small>\u2248 " + usd(bookTotal) + "</small></span></div>"
+          : "") +
         '<div class="facts">' +
-          '<div class="fact"><b>Length adjustment</b><span>' +
-            (len === "short" ? "None" : len === "medium" ? "+10%" : "+25%") + "</span></div>" +
-          '<div class="fact"><b>Usual chair time</b><span>' + CHAIR_TIME[key] + "</span></div>" +
+          '<div class="fact"><b>Length step</b><span>' +
+            (s.len ? (lenStep ? "+" + won(lenStep) : "None") : "In the line") + "</span></div>" +
+          '<div class="fact"><b>Cut</b><span>' +
+            (s.cut ? "Included" : addCut ? "Added " + won(CUT_FEE) : "Not included") + "</span></div>" +
+          '<div class="fact"><b>Usual chair time</b><span>' + s.time + "</span></div>" +
+          (isChem
+            ? '<div class="fact"><b>Repair clinic</b><span>Often added, from \u20A980,000</span></div>'
+            : "") +
         "</div>" +
-        '<p class="note">An estimate, not a quote. The final price depends on hair density, damage, ' +
-        "products used, and the salon. Consultations are free at most Seoul salons. USD figures use " +
-        "\u20A91,400 = $1 and will move with the exchange rate.</p>";
+        '<p class="note"><strong>Base price, not a final quote.</strong> Length and the condition of your hair ' +
+        "decide whether a length step and a repair clinic are added — on long, bleached or over-processed hair " +
+        "both are usually necessary rather than optional. The stylist confirms the total after an in-person " +
+        "diagnosis at the consultation, so it can differ from this figure in either direction. A booking through " +
+        "Naver holds a \u20A910,000 deposit, deducted from the bill. USD at \u20A91,400 = $1.</p>";
 
       priceResult.innerHTML = html;
       priceResult.classList.add("show");

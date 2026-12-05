@@ -64,7 +64,7 @@
           "name": "How much does a Korean perm cost in Seoul?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "In Mapo, Seoul, a root volume perm is around ₩110,000, volume magic and setting perms around ₩200,000, and a magic setting with a C or S curl around ₩260,000. Prices at premium salons in Gangnam or Cheongdam run higher. Hair length, density, and damage can add 10–25%."
+            "text": "In Mapo, Seoul, a root volume perm is around ₩110,000, a women's volume magic or digital perm ₩200,000 (₩180,000 with Naver Pay or a review), a magic setting with a C or S curl ₩260,000 (₩240,000 with the booking discount), and a bond-care signature perm ₩350,000–400,000. Men's perms run ₩130,000–180,000 with the cut included. These are base prices: length adds a fixed step (₩22,000 at the collarbone, ₩44,000 at the chest on the main perms) and hair condition can add a repair clinic, with the total confirmed after an in-person diagnosis at the consultation."
           }
         },
         {
@@ -198,30 +198,59 @@
           <h3>Estimate your visit</h3>
           <p class="hint">Prices in KRW, with an approximate USD conversion at ₩1,400 = $1.</p>
 
+          <div class="callout" style="margin:0 0 16px;font-size:13.5px">
+            <strong>Base prices, not a final quote.</strong> Hair length adds a fixed step, and the condition of your hair decides whether a repair clinic goes into the same sitting. On long, bleached or over-processed hair both are usually necessary, not optional. The final figure is set after an in-person diagnosis at the consultation, so it can differ from the estimate below.
+          </div>
+
           <form id="price-form">
             <label for="service">Service</label>
             <select id="service" name="service">
-              <option value="root" selected>Root volume perm</option>
-              <option value="volume">Volume magic</option>
-              <option value="set">Digital / setting perm</option>
-              <option value="magic">Magic setting (C / S curl)</option>
-              <option value="mens">Men's cut + down perm</option>
-              <option value="iron">Men's iron wave perm</option>
-              <option value="cut">Cut only</option>
+              <optgroup label="Women's perms">
+                <option value="rootvol" selected>Root volume perm · 뿌리볼륨펌</option>
+                <option value="rootperm">Root perm, syringe · 뿌리펌</option>
+                <option value="volmagic">Women's volume magic · 볼륨매직</option>
+                <option value="digital">Digital / setting perm · 셋팅펌</option>
+                <option value="magicset">Magic setting, C/S curl · 매직셋팅</option>
+                <option value="hippie">Hippie perm · 히피펌</option>
+                <option value="rootmagic">Women's root magic · 뿌리매직</option>
+                <option value="shortperm">Women's short-cut perm · 숏컷일반펌</option>
+                <option value="sigmagicset">Signature magic setting · 수소케어매직셋팅</option>
+                <option value="sigperm">Signature magic · 수소케어매직</option>
+              </optgroup>
+              <optgroup label="Men's perms (cut included)">
+                <option value="ironwave">Iron wave perm · 아이롱웨이브펌</option>
+                <option value="seethrough">See-through perm · 시스루펌</option>
+                <option value="loosehippie">Loose hippie / shadow perm · 루즈히피펌</option>
+                <option value="garma">Parting / baby perm + down · 가르마펌</option>
+              </optgroup>
+              <optgroup label="Colour">
+                <option value="colorjaw">Colour, jaw-length bob · 단발 염색</option>
+                <option value="colorshoulder">Colour, shoulder · 어깨 염색</option>
+                <option value="colorchest">Colour, chest · 가슴 염색</option>
+                <option value="rootcolor">Root colour · 뿌리염색</option>
+              </optgroup>
+              <optgroup label="Cuts">
+                <option value="cutdesign">Design consultation cut · 나만의 디자인 컷</option>
+                <option value="cutwomen">Women's layered cut · 레이어드 컷</option>
+                <option value="cutdandy">Men's dandy cut · 댄디컷</option>
+                <option value="cutdown">Men's cut + side down perm · 옆머리 다운펌</option>
+                <option value="cutdownback">Men's cut + side &amp; back down · 옆·뒷 다운펌</option>
+              </optgroup>
             </select>
 
             <label for="length">Hair length</label>
             <select id="length" name="length">
-              <option value="short">Short — above the shoulder</option>
-              <option value="medium" selected>Shoulder length</option>
-              <option value="long">Long — below the chest</option>
+              <option value="short" selected>Short — above the shoulder</option>
+              <option value="mid">To the collarbone</option>
+              <option value="long">Below the chest</option>
             </select>
 
             <label for="addcut">Add a cut?</label>
             <select id="addcut" name="addcut">
               <option value="no" selected>No, just the service</option>
-              <option value="yes">Yes, include a cut</option>
+              <option value="yes">Yes, add a cut (+₩45,000)</option>
             </select>
+            <p class="hint" id="price-hint" style="margin:6px 0 0"></p>
 
             <button class="btn" id="priceBtn" type="submit">Estimate my visit →</button>
           </form>
@@ -232,7 +261,7 @@
         <div class="card" style="background:linear-gradient(180deg,#fff,#fbf7f1)">
           <h3>Why Seoul?</h3>
           <p class="hint">The same service, priced elsewhere.</p>
-          <p>A cut and basic treatment in New York, Los Angeles, or London commonly runs <strong>$100–200 before tip</strong>. In Seoul, a simple cut is often around <strong>₩30,000–50,000</strong>, and a perm package sits around <strong>₩110,000–260,000</strong> at a mid-range salon.</p>
+          <p>A cut and basic treatment in New York, Los Angeles, or London commonly runs <strong>$100–200 before tip</strong>. In Seoul, a simple cut is often around <strong>₩35,000–56,000</strong>, and a perm sits around <strong>₩110,000–260,000</strong> at a mid-range salon, with bond-care signature perms above that.</p>
           <p class="note">Those overseas figures are typical published salon prices, not a survey. Seoul figures are from salon menus we have seen, including the Mapo menu below.</p>
           <p style="margin-top:16px"><a href="#perm-finder">Not sure which perm you need? Start with the finder →</a></p>
         </div>
@@ -243,26 +272,88 @@
   <section id="prices">
     <div class="wrap">
       <h2>What a Seoul salon actually charges</h2>
-      <p class="sub">Menu prices from a one-chair salon in Gongdeok, Mapo-gu (December 2026). Mid-range Seoul salons sit in this band; premium salons in Gangnam and Cheongdam charge more for the same service names.</p>
+      <p class="sub">The 36-item menu from a one-chair salon in Gongdeok, Mapo-gu (December 2026), by category. The first figure is the list price; the second is what the Naver booking window charges when you pay through Naver Pay or write a review. Mid-range Seoul salons sit in this band; premium salons in Gangnam and Cheongdam charge more for the same service names.</p>
+
+      <h3 style="margin-top:22px">Perms</h3>
       <div class="table-wrap">
         <table>
-          <caption class="sr">Seoul salon price anchors in Korean won</caption>
+          <caption class="sr">Seoul salon perm prices in Korean won</caption>
           <thead>
             <tr><th scope="col">Service</th><th scope="col">Korean menu name</th><th scope="col">Price</th><th scope="col">Chair time</th></tr>
           </thead>
           <tbody>
-            <tr><td>Root volume perm</td><td>뿌리볼륨펌</td><td class="num">₩110,000</td><td>1 h 30 min</td></tr>
-            <tr><td>Volume magic</td><td>볼륨매직</td><td class="num">₩200,000</td><td>2–2.5 h</td></tr>
-            <tr><td>Setting perm</td><td>셋팅펌</td><td class="num">₩200,000</td><td>2–3 h</td></tr>
-            <tr><td>Magic setting (C / S curl)</td><td>매직셋팅</td><td class="num">₩260,000</td><td>2–2.5 h</td></tr>
-            <tr><td>Men's iron wave perm</td><td>남자 아이롱웨이브펌</td><td class="num">₩160,000</td><td>1 h 30 min</td></tr>
-            <tr><td>Men's cut + side down perm</td><td>커트 + 옆머리 다운펌</td><td class="num">₩60,000</td><td>1 h</td></tr>
-            <tr><td>Men's cut + side &amp; back down perm</td><td>커트 + 옆·뒤 다운펌</td><td class="num">₩80,000</td><td>1 h</td></tr>
-            <tr><td>Men's cut (dandy cut)</td><td>댄디컷</td><td class="num">₩35,000</td><td>30 min</td></tr>
+            <tr><td>Root volume perm (zigzag iron)</td><td class="ko">뿌리볼륨펌</td><td class="num">₩110,000</td><td>1 h 30</td></tr>
+            <tr><td>Root perm, syringe</td><td class="ko">뿌리펌 (링거펌)</td><td class="num">₩99,000 <small>₩88,000 review</small></td><td>30 min</td></tr>
+            <tr><td>Women's volume magic</td><td class="ko">여자 볼륨매직</td><td class="num">₩200,000 → ₩180,000</td><td>1 h 30</td></tr>
+            <tr><td>Digital / setting perm</td><td class="ko">디지털·셋팅펌</td><td class="num">₩200,000 → ₩180,000</td><td>1 h 30</td></tr>
+            <tr><td>Magic setting (C / S curl)</td><td class="ko">매직 셋팅</td><td class="num">₩260,000 → ₩240,000</td><td>2 h</td></tr>
+            <tr><td>Hippie perm</td><td class="ko">몽글몽글히피펌</td><td class="num">₩260,000 → ₩240,000</td><td>3 h 30</td></tr>
+            <tr><td>Women's root magic</td><td class="ko">여자 뿌리매직</td><td class="num">₩170,000 → ₩150,000</td><td>1 h 30</td></tr>
+            <tr><td>Women's short-cut perm</td><td class="ko">여자 숏컷일반펌</td><td class="num">₩160,000 → ₩140,000</td><td>1 h</td></tr>
+            <tr><td>Signature magic setting</td><td class="ko">수소케어매직셋팅</td><td class="num">₩400,000 → ₩350,000</td><td>4 h</td></tr>
+            <tr><td>Signature magic</td><td class="ko">수소케어매직</td><td class="num">₩350,000 → ₩300,000</td><td>3 h 30</td></tr>
+            <tr><td>Men's iron wave perm</td><td class="ko">남자 아이롱웨이브펌</td><td class="num">₩180,000 → ₩160,000</td><td>1 h 30</td></tr>
+            <tr><td>Men's see-through perm</td><td class="ko">남자 시스루펌</td><td class="num">₩180,000 → ₩160,000</td><td>1 h 30</td></tr>
+            <tr><td>Men's loose hippie / shadow perm</td><td class="ko">남자 루즈히피·쉐도우펌</td><td class="num">₩160,000 → ₩140,000</td><td>1 h</td></tr>
+            <tr><td>Men's parting / baby perm + side down</td><td class="ko">남자 가르마·베이비펌</td><td class="num">₩130,000 → ₩110,000</td><td>1 h</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note" style="margin-top:12px">Long hair and very dense hair usually add 10–25%. Bleached or damaged hair may need a treatment add-on. Prices are what the salon lists; they are not an offer to you, and they change.</p>
+
+      <h3>Colour</h3>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr">Seoul salon colour prices in Korean won</caption>
+          <thead>
+            <tr><th scope="col">Service</th><th scope="col">Korean menu name</th><th scope="col">Price</th><th scope="col">Chair time</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Low-irritation colour, jaw-length bob</td><td class="ko">단발 염색</td><td class="num">₩130,000</td><td>1 h</td></tr>
+            <tr><td>Low-irritation colour, shoulder</td><td class="ko">어깨 염색</td><td class="num">₩150,000</td><td>1 h</td></tr>
+            <tr><td>Low-irritation colour, chest</td><td class="ko">가슴 염색</td><td class="num">₩170,000</td><td>1 h</td></tr>
+            <tr><td>Low-irritation root colour</td><td class="ko">저자극 뿌리염색</td><td class="num">₩120,000 → ₩80,000</td><td>1 h</td></tr>
+            <tr><td>Men's cut + root colour</td><td class="ko">남자컷 + 뿌리염색</td><td class="num">₩88,000</td><td>1 h</td></tr>
+            <tr><td>Grey-hair lightening, one round</td><td class="ko">새치모발·솜브레탈색</td><td class="num">₩150,000</td><td>1 h</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Cuts</h3>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr">Seoul salon cut prices in Korean won</caption>
+          <thead>
+            <tr><th scope="col">Service</th><th scope="col">Korean menu name</th><th scope="col">Price</th><th scope="col">Chair time</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Design consultation cut</td><td class="ko">나만의 디자인 컷</td><td class="num">₩56,000</td><td>1 h</td></tr>
+            <tr><td>Women's layered cut</td><td class="ko">여자 레이어드 컷</td><td class="num">₩45,000</td><td>30 min</td></tr>
+            <tr><td>Men's layered / wolf cut</td><td class="ko">남자 레이어드·울프컷</td><td class="num">₩45,000</td><td>30 min</td></tr>
+            <tr><td>Men's dandy cut (basic)</td><td class="ko">남자 댄디컷</td><td class="num">₩35,000</td><td>30 min</td></tr>
+            <tr><td>Men's cut + side down perm</td><td class="ko">남자컷 + 옆머리 다운펌</td><td class="num">₩60,000</td><td>1 h</td></tr>
+            <tr><td>Men's cut + side &amp; back down perm</td><td class="ko">남자컷 + 옆·뒷머리 다운펌</td><td class="num">₩80,000</td><td>1 h</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Clinic and styling</h3>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr">Seoul salon clinic and styling prices in Korean won</caption>
+          <thead>
+            <tr><th scope="col">Service</th><th scope="col">Korean menu name</th><th scope="col">Price</th><th scope="col">Chair time</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>BTX vegan clinic (by length)</td><td class="ko">BTX 비건 클리닉</td><td class="num">₩240,000 → ₩150,000</td><td>1 h 30</td></tr>
+            <tr><td>Keratin bond clinic (by length)</td><td class="ko">케라틴 본드 클리닉</td><td class="num">₩90,000</td><td>30 min</td></tr>
+            <tr><td>Scalp clinic</td><td class="ko">두피 클리닉</td><td class="num">₩110,000</td><td>30 min</td></tr>
+            <tr><td>Women's styling (shampoo extra)</td><td class="ko">여자 스타일링</td><td class="num">₩60,000 → ₩45,000</td><td>30 min</td></tr>
+            <tr><td>Men's short-hair styling (shampoo extra)</td><td class="ko">남자짧은머리 스타일링</td><td class="num">₩55,000 → ₩35,000</td><td>30 min</td></tr>
+            <tr><td>Updo (shampoo extra)</td><td class="ko">업스타일</td><td class="num">₩50,000</td><td>30 min</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top:12px">Long hair adds a fixed step, not a percentage: ₩22,000 at the collarbone and ₩44,000 at the chest on most perms, ₩66,000 below the chest on the signature ones. A cut is inside the price on the design perms (magic setting, hippie, digital/setting, women's short-cut) and on every men's package; it is separate on the rest — add ₩45,000. A repair clinic is priced by length from ₩80,000 and is normally added on long or damaged hair. These are base prices: the stylist diagnoses the hair in person and confirms the total at the consultation, so the number can move with length, density and condition. The booking window holds a ₩10,000 deposit, deducted from the bill. <a href="guide-seoul-salon-prices.html">The full 36-item menu, with what each line includes →</a></p>
     </div>
   </section>
 
@@ -290,7 +381,7 @@
 
       <details class="faq">
         <summary>How much does a Korean perm cost in Seoul?</summary>
-        <p>In Mapo, Seoul, a root volume perm is around ₩110,000, volume magic and setting perms around ₩200,000, and a magic setting with a C or S curl around ₩260,000. Premium salons in Gangnam or Cheongdam charge more. Hair length, density, and damage can add 10–25%.</p>
+        <p>In Mapo, Seoul, a root volume perm is around ₩110,000, a women's volume magic or digital perm ₩200,000 (₩180,000 if you pay with Naver Pay or write a review), a magic setting with a C or S curl ₩260,000 (₩240,000 with the booking discount), and a bond-care signature perm ₩350,000–400,000. Men's perms run ₩130,000–180,000 with the cut included. Premium salons in Gangnam or Cheongdam charge more. These are base prices: length adds a fixed step (₩22,000 at the collarbone, ₩44,000 at the chest on the main perms) and hair condition can add a repair clinic, with the total confirmed after an in-person diagnosis.</p>
       </details>
 
       <details class="faq">
@@ -331,7 +422,7 @@
           <span class="tagline">Men's hair</span>
           <h3>Korean Down Perm &amp; Men's Iron Wave Perm</h3>
           <p>Side hair that sticks out, fringe that lies flat — and how often to rebook.</p>
-          <span class="gm">₩60,000–160,000</span>
+          <span class="gm">₩60,000–180,000</span>
         </a>
         <a class="gcard" href="guide-seoul-salon-prices.html">
           <span class="tagline">Prices</span>
@@ -384,6 +475,6 @@
   </div>
 </footer>
 
-<script src="assets/app.js?v=5"></script>
+<script src="assets/app.js?v=6"></script>
 </body>
 </html>
