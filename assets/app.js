@@ -44,7 +44,7 @@
     {
       when: function (a) { return a.concern === "roots" && a.maintenance === "low"; },
       tag: "Best match",
-      title: "Root volume perm (\uBFC4\uB9AC\uBCFC\uB968\uD38C)",
+      title: "Root volume perm (\uBFCC\uB9AC\uBCFC\uB968\uD38C)",
       body: "This lifts only the root section, wound in a zigzag pattern so the volume stays where the hair grows instead of falling flat by lunchtime. The rest of your hair is left alone, which is why it is the lowest-maintenance answer to a pressed-down crown.",
       time: "1.5 hours",
       lasts: "3\u20135 months",
