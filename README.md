@@ -9,7 +9,14 @@ site on GitHub Pages.
 
 | File | Purpose |
 |---|---|
-| `index.html` | Korean Perm Finder (4 questions → perm, chair time, duration, price guide) and Seoul Salon Price Estimator (service, length, cut → KRW range + USD) |
+| `index.html` | Korean Perm Finder (4 questions → perm, chair time, duration, price guide) and Seoul Salon Price Estimator (service, length, cut → KRW range + USD), plus a guide index section |
+| `guides.html` | Guide hub — six English guides and a starting-point router |
+| `guide-root-volume-perm.html` | Root volume perm (뿌리볼륨펌): zigzag winding, the ridge, who it suits, ₩110,000 / 90 min / 3–5 months |
+| `guide-volume-magic-vs-setting-perm.html` | Volume magic vs. setting perm vs. magic setting, with a decision matrix by thickness and texture |
+| `guide-korean-down-perm.html` | Men's side down perm (₩60,000 / ₩80,000 with cut) and iron wave perm (₩160,000) |
+| `guide-seoul-salon-prices.html` | Full menu in KRW & USD, length surcharges, cut inclusion, stylist tiers, no tipping |
+| `guide-korean-salon-phrases.html` | 30 Korean salon phrases with pronunciation, photo prep, copy-paste booking message |
+| `guide-perm-aftercare.html` | First 48 hours, first wash, drying by perm type, 8-week rule, home damage tests |
 | `about.html` | Who writes the site, how recommendations and prices are built, what it is not |
 | `contact.html` | Contact address and what it can help with |
 | `privacy.html` | Privacy policy — tools run in the browser, no accounts, no analytics, no ad cookies today |
@@ -27,6 +34,7 @@ site on GitHub Pages.
 - Nothing a visitor enters is stored or transmitted; the privacy policy states exactly that.
 - Prices are anchored to a real Mapo-gu salon menu (December 2026) and every page that shows
   a figure says it is a range, not a quote.
+- Every guide page carries Article / BreadcrumbList / FAQPage JSON-LD, a visible "last reviewed" date, and an author line.
 - No affiliate links, no sponsored placements, no ad code until AdSense is approved.
 
 ## Running locally
