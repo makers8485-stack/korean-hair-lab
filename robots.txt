@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://makers8485-stack.github.io/korean-hair-lab/sitemap.xml
