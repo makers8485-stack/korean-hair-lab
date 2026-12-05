@@ -46,7 +46,9 @@ GitHub Pages serves the `main` branch root. To publish a change:
 git add -A && git commit -m "Update content" && git push
 ```
 
-Pages rebuilds within a minute. Enable Pages once in **Settings → Pages → Deploy from a
+Pages rebuilds within a minute. When you change `assets/style.css` or `assets/app.js`, bump the
+`?v=` number on their `<link>`/`<script>` tags in the HTML so returning visitors do not keep a
+cached copy (GitHub Pages caches assets for 10 minutes). Enable Pages once in **Settings → Pages → Deploy from a
 branch → `main` / `/ (root)`**.
 
 ## Prices (reference)
